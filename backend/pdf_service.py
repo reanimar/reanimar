@@ -18,7 +18,7 @@ MUTED = colors.HexColor("#475569")
 BORDER = colors.HexColor("#E2E8F0")
 BG_LIGHT = colors.HexColor("#F8F9FA")
 
-LOGO_PATH = str(Path(__file__).parent / "assets" / "logo-icon-light.png")
+LOGO_PATH = str(Path(__file__).parent / "assets" / "logo-icon-hires.png")
 
 
 def generate_invoice_pdf(invoice: dict) -> bytes:
@@ -49,7 +49,7 @@ def generate_invoice_pdf(invoice: dict) -> bytes:
     brand_cell = []
     if os.path.exists(LOGO_PATH):
         try:
-            brand_cell.append(Image(LOGO_PATH, width=20 * mm, height=12 * mm))
+            brand_cell.append(Image(LOGO_PATH, width=24 * mm, height=14 * mm))
         except Exception:
             pass
     brand_cell.append(Paragraph("REANIMAR", brand_style))

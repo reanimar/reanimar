@@ -19,7 +19,7 @@ export default function Landing() {
       <header className="glass-header sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           <Link to="/" data-testid="nav-logo" className="flex items-center gap-2.5">
-            <Logo variant="light" className="h-9 w-auto" />
+            <Logo variant="light" size={36} />
             <span className="font-heading text-xl font-bold tracking-tight">REANIMAR</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-ink-muted">
@@ -264,7 +264,7 @@ export default function Landing() {
       <footer className="border-t border-border py-10 text-sm text-ink-muted">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Logo variant="light" className="h-6 w-auto" />
+            <Logo variant="light" size={24} />
             <span className="font-heading font-bold text-ink">REANIMAR</span>
             <span>© {new Date().getFullYear()}</span>
           </div>

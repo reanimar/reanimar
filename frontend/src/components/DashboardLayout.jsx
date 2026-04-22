@@ -64,7 +64,7 @@ export default function DashboardLayout() {
       >
         <div className="h-16 px-6 flex items-center justify-between border-b border-border">
           <Link to="/" className="flex items-center gap-2.5" data-testid="sidebar-logo">
-            <Logo variant="light" className="h-8 w-auto" />
+            <Logo variant="light" size={32} />
             <span className="font-heading font-bold text-lg tracking-tight">REANIMAR</span>
           </Link>
           <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close">
