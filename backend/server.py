@@ -134,7 +134,7 @@ class StaffIn(BaseModel):
     email: EmailStr
     name: str
     phone: Optional[str] = None
-    password: str = Field(min_length=6)
+    password: Optional[str] = None  # optional on update; required on create
     service_center_id: Optional[str] = None
 
 
@@ -325,6 +325,8 @@ async def reset_password(body: ResetInput):
 # ---------------- SERVICE CENTERS (admin) ----------------
 @api.get("/service-centers")
 async def list_centers(user: dict = Depends(get_current_user)):
+    # Customers need to see centers for context; admin/staff for management.
+    # Kept open to any authenticated user.
     centers = await db.service_centers.find({}, {"_id": 0}).to_list(1000)
     return centers
 
@@ -455,7 +457,7 @@ async def delete_product(pid: str, user: dict = Depends(require_roles("admin")))
 
 # ---------------- STAFF (admin) ----------------
 @api.get("/staff")
-async def list_staff(user: dict = Depends(require_roles("admin", "staff"))):
+async def list_staff(user: dict = Depends(require_roles("admin"))):
     staff = await db.users.find({"role": "staff"}, {"_id": 0, "password_hash": 0}).to_list(1000)
     return staff
 
@@ -465,6 +467,8 @@ async def create_staff(body: StaffIn, user: dict = Depends(require_roles("admin"
     email = body.email.lower()
     if await db.users.find_one({"email": email}):
         raise HTTPException(400, "Email already exists")
+    if not body.password or len(body.password) < 6:
+        raise HTTPException(400, "Password must be at least 6 characters")
     doc = {
         "id": new_id(), "email": email, "name": body.name, "phone": body.phone,
         "role": "staff", "service_center_id": body.service_center_id,
@@ -478,7 +482,7 @@ async def create_staff(body: StaffIn, user: dict = Depends(require_roles("admin"
 @api.put("/staff/{sid}")
 async def update_staff(sid: str, body: StaffIn, user: dict = Depends(require_roles("admin"))):
     upd = {"name": body.name, "phone": body.phone, "service_center_id": body.service_center_id}
-    if body.password:
+    if body.password and len(body.password) >= 6 and body.password != "unchanged_dummy_placeholder_12345":
         upd["password_hash"] = hash_password(body.password)
     r = await db.users.update_one({"id": sid, "role": "staff"}, {"$set": upd})
     if r.matched_count == 0:
@@ -889,8 +893,8 @@ if frontend_url and frontend_url not in origins_list:
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=".*",
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
