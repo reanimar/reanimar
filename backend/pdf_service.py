@@ -1,11 +1,13 @@
 """PDF invoice generation using ReportLab."""
 import io
+import os
+from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, Image
 )
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 
@@ -15,6 +17,8 @@ DARK = colors.HexColor("#0A101D")
 MUTED = colors.HexColor("#475569")
 BORDER = colors.HexColor("#E2E8F0")
 BG_LIGHT = colors.HexColor("#F8F9FA")
+
+LOGO_PATH = str(Path(__file__).parent / "assets" / "logo-icon.png")
 
 
 def generate_invoice_pdf(invoice: dict) -> bytes:
@@ -41,15 +45,21 @@ def generate_invoice_pdf(invoice: dict) -> bytes:
 
     story = []
 
-    # Header row: brand + invoice meta
+    # Header row: brand logo + wordmark + invoice meta
+    brand_cell = []
+    if os.path.exists(LOGO_PATH):
+        try:
+            brand_cell.append(Image(LOGO_PATH, width=20 * mm, height=12 * mm))
+        except Exception:
+            pass
+    brand_cell.append(Paragraph("REANIMAR", brand_style))
+    brand_cell.append(Paragraph("Mobile Service Platform", s_style))
+
     header_tbl = Table([
         [
-            Paragraph("REANIMAR", brand_style),
-            Paragraph(f"<b>INVOICE</b>", ParagraphStyle("i", parent=h_style, alignment=TA_RIGHT)),
-        ],
-        [
-            Paragraph("Mobile Service Platform", s_style),
+            brand_cell,
             Paragraph(
+                "<b>INVOICE</b><br/><br/>"
                 f"<font color='#475569'>No.</font> <b>{invoice.get('invoice_number','')}</b><br/>"
                 f"<font color='#475569'>Date:</font> {invoice.get('issue_date','')}<br/>"
                 f"<font color='#475569'>Status:</font> {invoice.get('status','PAID').upper()}",

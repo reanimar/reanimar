@@ -68,7 +68,7 @@ export function AuthShell({ title, subtitle, children }) {
         <div className="absolute inset-0 dot-bg opacity-20" />
         <div className="relative z-10 flex flex-col justify-between p-12 text-white w-full">
           <Link to="/" className="flex items-center gap-2" data-testid="auth-logo">
-            <div className="w-8 h-8 rounded bg-brand-500 grid place-items-center font-heading font-bold">R</div>
+            <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-9 w-auto" />
             <span className="font-heading text-xl font-bold tracking-tight">REANIMAR</span>
           </Link>
           <div>
@@ -94,7 +94,7 @@ export function AuthShell({ title, subtitle, children }) {
         <div className="w-full max-w-sm">
           <div className="mb-8">
             <Link to="/" className="lg:hidden flex items-center gap-2 mb-8">
-              <div className="w-7 h-7 rounded bg-brand-500 grid place-items-center text-white font-heading font-bold">R</div>
+              <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-7 w-auto" />
               <span className="font-heading text-lg font-bold">REANIMAR</span>
             </Link>
             <h1 className="font-heading text-3xl font-semibold tracking-tight">{title}</h1>
