@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import Logo from "@/components/Logo";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -67,8 +68,8 @@ export function AuthShell({ title, subtitle, children }) {
       <div className="hidden lg:flex lg:w-1/2 bg-ink relative overflow-hidden">
         <div className="absolute inset-0 dot-bg opacity-20" />
         <div className="relative z-10 flex flex-col justify-between p-12 text-white w-full">
-          <Link to="/" className="flex items-center gap-2" data-testid="auth-logo">
-            <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-9 w-auto" />
+          <Link to="/" className="flex items-center gap-2.5" data-testid="auth-logo">
+            <Logo variant="dark" className="h-10 w-auto" />
             <span className="font-heading text-xl font-bold tracking-tight">REANIMAR</span>
           </Link>
           <div>
@@ -94,7 +95,7 @@ export function AuthShell({ title, subtitle, children }) {
         <div className="w-full max-w-sm">
           <div className="mb-8">
             <Link to="/" className="lg:hidden flex items-center gap-2 mb-8">
-              <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-7 w-auto" />
+              <Logo variant="light" className="h-8 w-auto" />
               <span className="font-heading text-lg font-bold">REANIMAR</span>
             </Link>
             <h1 className="font-heading text-3xl font-semibold tracking-tight">{title}</h1>

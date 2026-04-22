@@ -18,7 +18,7 @@ MUTED = colors.HexColor("#475569")
 BORDER = colors.HexColor("#E2E8F0")
 BG_LIGHT = colors.HexColor("#F8F9FA")
 
-LOGO_PATH = str(Path(__file__).parent / "assets" / "logo-icon.png")
+LOGO_PATH = str(Path(__file__).parent / "assets" / "logo-icon-light.png")
 
 
 def generate_invoice_pdf(invoice: dict) -> bytes:

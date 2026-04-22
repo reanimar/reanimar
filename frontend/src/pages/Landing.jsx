@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, MapPin, Clock, Star, CheckCircle2, Menu, Zap, Wrench, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import Logo from "@/components/Logo";
 
 const SERVICE_IMG = "https://images.pexels.com/photos/6755075/pexels-photo-6755075.jpeg";
 const TECH_IMG = "https://images.pexels.com/photos/6754846/pexels-photo-6754846.jpeg";
@@ -17,8 +18,8 @@ export default function Landing() {
       {/* Header */}
       <header className="glass-header sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
-          <Link to="/" data-testid="nav-logo" className="flex items-center gap-2">
-            <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-8 w-auto" />
+          <Link to="/" data-testid="nav-logo" className="flex items-center gap-2.5">
+            <Logo variant="light" className="h-9 w-auto" />
             <span className="font-heading text-xl font-bold tracking-tight">REANIMAR</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm text-ink-muted">
@@ -263,7 +264,7 @@ export default function Landing() {
       <footer className="border-t border-border py-10 text-sm text-ink-muted">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-2">
-            <img src="/brand/logo-icon.png" alt="REANIMAR" className="h-5 w-auto" />
+            <Logo variant="light" className="h-6 w-auto" />
             <span className="font-heading font-bold text-ink">REANIMAR</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
